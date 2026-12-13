@@ -1,6 +1,7 @@
 # -----------------------------------------
-# EggTimer 2 for Alfred 2
+# EggTimer 2 for Alfred
 # by Carl Smith (@CarlosNZ)
+# Updated for Alfred 6 by Duane May (@duanemay)
 # -----------------------------------------
 
 #Load standard constants
@@ -29,7 +30,7 @@ if [ $genaction = new ]; then
 	epochdue=$(date -v +$(echo $mins)M +%s)
 	
 	#Spawn the timer
-	./scripts/timer.sh "$epochdue $mins $item"  > /dev/null 2>&1 &
+	/bin/bash ./scripts/timer.sh "$epochdue $mins $item"  > /dev/null 2>&1 &
 	
 	#Need to show hours?
 	if [ $mins -gt 59 ]; then
@@ -78,7 +79,7 @@ if [ $genaction = newauto ]; then
 	epochdue=$(date -v +$(echo $mins)M +%s) 	
 	
 	#Spawn the timer
-	./scripts/timer_auto.sh "$epochdue $mins $item"  > /dev/null 2>&1 &
+	/bin/bash ./scripts/timer_auto.sh "$epochdue $mins $item"  > /dev/null 2>&1 &
 		
 	#Need to show hours?
 	if [ $mins -gt 59 ]; then
@@ -220,9 +221,6 @@ if [ $genaction = INIT ]; then
 	rm -f -R "$EGGWD"
 	rm -f -R "$EGGPREFS"
 	
-	#Remove MountainNotifier working directory
-	rm -f -R "$HOME/Library/Application Support/MountainNotifier"
-		
 	#Unload launchd entry and delete plist
 	launchctl unload $HOME/Library/LaunchAgents/net.philosophicalzombie.eggtimer.plist
 	rm -f "$HOME/Library/LaunchAgents/net.philosophicalzombie.eggtimer.plist"

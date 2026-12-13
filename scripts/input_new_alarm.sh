@@ -1,14 +1,11 @@
 # -----------------------------------------
-# EggTimer 2 for Alfred 2
+# EggTimer 2 for Alfred
 # by Carl Smith (@CarlosNZ)
+# Updated for Alfred 6 by Duane May (@duanemay)
 # -----------------------------------------
 
 #Load standard constants
 source ./scripts/includes.sh
-
-#Working directories
-EGGPREFS="$HOME/Library/Application Support/Alfred 3/Workflow Data/carlosnz.eggtimer2"
-EGGWD="$HOME/Library/Caches/com.runningwithcrayons.Alfred-3/Workflow Data/carlosnz.eggtimer2"
 
 boilerplate='<?xml version="1.0"?>
 <items>
@@ -70,7 +67,7 @@ if [ -z $timeset ]; then	#only if the time isn't already set from above
 	
 	#test for pm
 	if [ $ampm = pm ]; then
-		hour=$(($hour+12))
+		hour=$((10#$hour+12))
 	fi
 	
 	if [ $ampm = am ]; then
@@ -126,6 +123,7 @@ fi
 if [ -z $item ]; then
 	item="EggTimer Alarm"
 fi
+item=$(xml "$item")
 echo '<?xml version="1.0"?>
 	<items>
 	<item uid="newalarm" arg="'$alarmsecs $repeat $item'">

@@ -1,6 +1,7 @@
 # -----------------------------------------
-# EggTimer 2 for Alfred 2
+# EggTimer 2 for Alfred
 # by Carl Smith (@CarlosNZ)
+# Updated for Alfred 6 by Duane May (@duanemay)
 # -----------------------------------------
 
 #Load standard constants
@@ -45,7 +46,7 @@ echo '<?xml version="1.0"?>
 for timer in "$EGGWD"/recent_timers/*
 			do
 				timer_lines=( $(cat "$timer") )
-				item=${timer_lines[1]}
+				item=$(xml "${timer_lines[1]}")
 				epochdue=${timer_lines[2]}
 				due=${timer_lines[3]}
 				mins=${timer_lines[4]}

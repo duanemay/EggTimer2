@@ -1,6 +1,7 @@
 # -----------------------------------------
-# EggTimer 2 for Alfred 2
+# EggTimer 2 for Alfred
 # by Carl Smith (@CarlosNZ)
+# Updated for Alfred 6 by Duane May (@duanemay)
 # -----------------------------------------
 
 #Load standard constants
@@ -63,9 +64,9 @@ if [ -z $no_timers ]; then
 		do
 			timer_lines=( $(cat "$timer") )
 			#Check if timer's bash processID still exists, and resurrect if not.
-			timer_status=$(ps -o etime= -p ${timer_lines[0]})
+			timer_status=$(ps -o command= -p ${timer_lines[0]} | grep -o 'scripts/timer')
 			if [ ! $timer_status ]; then	
-				./scripts/timer_resurrect.sh "$timer"
+				/bin/bash ./scripts/timer_resurrect.sh "$timer"
 			fi				
 			#Output timer details if timer is still supposed to exist
 			if [ -e $timer ]; then
@@ -73,7 +74,7 @@ if [ -z $no_timers ]; then
 				epochdue=${timer_lines[2]}
 				source ./scripts/time_remaining_routine.sh
 				echo  '  <item uid="'$RANDOM'" arg="'$timer'">
-							<title>Active Timer: '${timer_lines[1]}'</title>
+							<title>Active Timer: '$(xml "${timer_lines[1]}")'</title>
 							<subtitle>Due: '${timer_lines[3]} \($display remaining\)'</subtitle>
 							<icon>icon.png</icon>
 						  </item>'
@@ -87,15 +88,15 @@ if [ -z $no_autotimers ]; then
 		do
 			autotimer_lines=( $(cat "$autotimer") )
 			#Check if timer's bash processID still exists, and resurrect if not.
-			timer_status=$(ps -o etime= -p ${autotimer_lines[0]})
+			timer_status=$(ps -o command= -p ${autotimer_lines[0]} | grep -o 'scripts/timer')
 			if [ ! $timer_status ]; then
-				./scripts/timer_resurrect.sh "$autotimer"				
+				/bin/bash ./scripts/timer_resurrect.sh "$autotimer"				
 			fi
 			#Output timer details
 			epochdue=${autotimer_lines[2]}
 			source ./scripts/time_remaining_routine.sh
 			echo  '  <item uid="'$RANDOM'" arg="'$autotimer'">
-						<title>Active Timer: '${autotimer_lines[1]}'</title>
+						<title>Active Timer: '$(xml "${autotimer_lines[1]}")'</title>
 						<subtitle>Next Due: '${autotimer_lines[3]} \($display remaining\)' (repeats every '${autotimer_lines[4]}' minutes)</subtitle>
 						<icon>resources/icon_loop.png</icon>
 					  </item>'
@@ -108,9 +109,9 @@ if [ -z $no_alarms ]; then
 		do
 			alarm_lines=( $(cat "$alarm") )
 			#Check if timer's bash processID still exists, and resurrect if not.
-			timer_status=$(ps -o etime= -p ${alarm_lines[0]})
+			timer_status=$(ps -o command= -p ${alarm_lines[0]} | grep -o 'scripts/timer')
 			if [ ! $timer_status ]; then
-				./scripts/timer_resurrect.sh "$alarm"				
+				/bin/bash ./scripts/timer_resurrect.sh "$alarm"				
 			fi
 			#Output timer details if the alarm is still supposed to exist
 			if [ -e $alarm ]; then
@@ -123,7 +124,7 @@ if [ -z $no_alarms ]; then
 					icon="resources/icon_alarm.png"
 				fi
 				echo  '  <item uid="'$RANDOM'" arg="'$alarm'">
-							<title>Active Alarm: '${alarm_lines[1]}'</title>
+							<title>Active Alarm: '$(xml "${alarm_lines[1]}")'</title>
 							<subtitle>Due: '${alarm_lines[3]} \($display remaining\)$rptmsg'</subtitle>
 							<icon>'$icon'</icon>
 						  </item>'

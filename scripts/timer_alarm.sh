@@ -1,6 +1,7 @@
 # -----------------------------------------
-# EggTimer 2 for Alfred 2
+# EggTimer 2 for Alfred
 # by Carl Smith (@CarlosNZ)
+# Updated for Alfred 6 by Duane May (@duanemay)
 # -----------------------------------------
 
 #Load standard constants
@@ -91,5 +92,5 @@ else
 		epochdue=$((epochdue+86400))	
 	fi
 	duetime=$(date -j -f %s $epochdue +%I:%M%p)
-	./scripts/timer_alarm.sh "$epochdue $duetime $item $repeat"  > /dev/null 2>&1 &
+	/bin/bash ./scripts/timer_alarm.sh "$epochdue $duetime $item $repeat"  > /dev/null 2>&1 &
 fi

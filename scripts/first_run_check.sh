@@ -1,16 +1,14 @@
 # -----------------------------------------
-# EggTimer 2 for Alfred 2
+# EggTimer 2 for Alfred
 # by Carl Smith (@CarlosNZ)
+# Updated for Alfred 6 by Duane May (@duanemay)
 # -----------------------------------------
 
-#First run check
-if [ ! -e "$HOME/Library/Application Support/Alfred 3/Workflow Data/carlosnz.eggtimer2/version" ]; then
-	./scripts/first_install.sh
-	exit
-fi
+#Load standard constants
+source ./scripts/includes.sh
 
-
-ver=$(cat "$HOME/Library/Application Support/Alfred 3/Workflow Data/carlosnz.eggtimer2/version")
-if [ $ver -lt 205 ]; then
-	./scripts/first_install.sh
+#First run check. Also runs again if macOS has cleared the cache folder.
+ver=$(cat "$EGGPREFS/version" 2>/dev/null)
+if [ "${ver:-0}" -lt 210 ] || [ ! -d "$EGGWD/last_completed_alarm" ]; then
+	/bin/bash ./scripts/first_install.sh
 fi

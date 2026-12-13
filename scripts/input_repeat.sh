@@ -3,8 +3,9 @@ shopt -s expand_aliases
 
 #define aliases
 # -----------------------------------------
-# EggTimer 2 for Alfred 2
+# EggTimer 2 for Alfred
 # by Carl Smith (@CarlosNZ)
+# Updated for Alfred 6 by Duane May (@duanemay)
 # -----------------------------------------
 
 #Load standard constants
@@ -30,7 +31,7 @@ IFS=$'\n'
 for finished_timer in "$EGGWD"/last_completed_timer/*
 	do
 	fin_timer_lines=( $(cat "$finished_timer") )
-	name=${fin_timer_lines[1]}
+	name=$(xml "${fin_timer_lines[1]}")
 	mins=${fin_timer_lines[4]}
 	type=${fin_timer_lines[5]}
 	if [ ! -z $1 ]; then

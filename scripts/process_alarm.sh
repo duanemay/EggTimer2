@@ -1,6 +1,7 @@
 # -----------------------------------------
-# EggTimer 2 for Alfred 2
+# EggTimer 2 for Alfred
 # by Carl Smith (@CarlosNZ)
+# Updated for Alfred 6 by Duane May (@duanemay)
 # -----------------------------------------
 
 #Load standard constants
@@ -32,7 +33,7 @@ if [ -f "$EGGWD"/running_alarms/timer-$(echo $item | sed -e 's/[^A-Za-z0-9_-]/_/
 fi	
 
 #Spawn the alarm
-./scripts/timer_alarm.sh "$epochdue $duetime $item $repeat"  > /dev/null 2>&1 &
+/bin/bash ./scripts/timer_alarm.sh "$epochdue $duetime $item $repeat"  > /dev/null 2>&1 &
 
 #Send notification
 if [ $repeat ]; then
