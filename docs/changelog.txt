@@ -4,6 +4,17 @@ CSS:     markdown_simonic.css
 #EggTimer for Alfred
 ##by [Carl Smith (@CarlosNZ)](http://geekzone.philosophicalzombie.net/)
 
+###v2.1
+####13 December 2026, by Duane May (@duanemay)
+
+* Works with the folders that Alfred 4 and later use, including Alfred 6. Timers could not be saved before, because the folders were hard-coded to Alfred 3.
+* Scripts no longer need run permission, which some sync tools remove.
+* Alerts are a macOS notification, a spoken message and the alarm sound. Growl and MountainNotifier are gone.
+* Reminders can contain quotes and the & sign.
+* Times such as 1:00, 1:08 and 1:09 now work.
+* Resuming timers after a login no longer uses Automator.
+
+
 ###v2.0
 ####22 March 2013
 

@@ -1,6 +1,7 @@
 # -----------------------------------------
-# EggTimer 2 for Alfred 2
+# EggTimer 2 for Alfred
 # by Carl Smith (@CarlosNZ)
+# Updated for Alfred 6 by Duane May (@duanemay)
 # -----------------------------------------
 
 #Load standard constants
@@ -76,5 +77,5 @@ afplay sounds/alarm_done.mp3 &
 #Repeat the timer
 
 epochdue=$(date -v +$(echo $mins)M +%s)
-./scripts/timer_auto.sh "$epochdue $mins $item" > /dev/null 2>&1 &
+/bin/bash ./scripts/timer_auto.sh "$epochdue $mins $item" > /dev/null 2>&1 &
 exit

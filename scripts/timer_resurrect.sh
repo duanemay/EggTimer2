@@ -1,6 +1,7 @@
 # -----------------------------------------
-# EggTimer 2 for Alfred 2
+# EggTimer 2 for Alfred
 # by Carl Smith (@CarlosNZ)
+# Updated for Alfred 6 by Duane May (@duanemay)
 # -----------------------------------------
 
 #Load standard constants
@@ -8,29 +9,6 @@ source ./scripts/includes.sh
 
 #Notification Function
 source ./scripts/notify_functions.sh
-
-#script_dir=$(dirname "$0") #Needed for when running script from other system processes.
-
-#What is the chosen notification method?
-prefs=$(cat info.plist | tr -d '\n\t') #Load workflow's settings info
-if [[ "$prefs" = *'<key>output</key><integer>0</integer>'* ]]; then
-	notification=default
-fi
-if [[ "$prefs" = *'<key>output</key><integer>1</integer>'* ]]; then
-	notification=NC
-fi
-if [[ "$prefs" = *'<key>output</key><integer>2</integer>'* ]]; then
-	notification=growl
-fi
-
-if [ $notification = default ]; then
-	notpref=$(cat ../../preferences/notifications/prefs.plist | tr -d '\n\t') 
-	if [[ "$notpref" = *'<key>defaultoutput</key><integer>1</integer>'* ]]; then
-		notification=growl
-	else
-		notification=NC
-	fi
-fi
 
 deadtimer="$1"
 
@@ -58,7 +36,7 @@ if [ $type = normal ]; then
 		mv $deadtimer "$EGGWD"/last_completed_timer
 		exit
 	else  #Restart it
-		./scripts/timer.sh "$epochdue $mins $item"  > /dev/null 2>&1 &
+		/bin/bash ./scripts/timer.sh "$epochdue $mins $item"  > /dev/null 2>&1 &
 		#growlnotify "Timer resurrected:"$'\n'"\"$item\""$'\n'"Due at $duetime." -s
 	fi
 exit
@@ -77,7 +55,7 @@ if [ $type = auto ]; then
 	fi
 	#Restart it
 	duetime=$(date -j -f %s $epochdue +%I:%M%p)	#New duetime
-	./scripts/timer_auto.sh "$epochdue $mins $item"  > /dev/null 2>&1 &
+	/bin/bash ./scripts/timer_auto.sh "$epochdue $mins $item"  > /dev/null 2>&1 &
 	#growlnotify "Auto-timer resurrected:"$'\n'"\"$item\""$'\n'"Next due at $duetime." -s
 exit
 fi
@@ -94,7 +72,7 @@ if [ $type = alarm ] && [ -z $alarm_repeat ]; then
 		mv $deadtimer "$EGGWD"/last_completed_alarm
 		exit
 	else	#Restart it
-		./scripts/timer_alarm.sh "$epochdue $duetime $item"  > /dev/null 2>&1 &
+		/bin/bash ./scripts/timer_alarm.sh "$epochdue $duetime $item"  > /dev/null 2>&1 &
 		#growlnotify "Alarm resurrected:"$'\n'"\"$item\""$'\n'"Due at $duetime." -s
 	fi
 	exit
@@ -117,7 +95,7 @@ if [ $type = alarm ] && [ $alarm_repeat ]; then
 	fi
 	#Restart it
 	duetime=$(date -j -f %s $epochdue +%I:%M%p)	#New duetime
-	./scripts/timer_alarm.sh "$epochdue $duetime $item $alarm_repeat"  > /dev/null 2>&1 &
+	/bin/bash ./scripts/timer_alarm.sh "$epochdue $duetime $item $alarm_repeat"  > /dev/null 2>&1 &
 	#growlnotify "Alarm resurrected:"$'\n'"\"$item\""$'\n'"Next due at $duetime." -s
 	exit
 fi

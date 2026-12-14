@@ -1,6 +1,7 @@
 # -----------------------------------------
-# EggTimer 2 for Alfred 2
+# EggTimer 2 for Alfred
 # by Carl Smith (@CarlosNZ)
+# Updated for Alfred 6 by Duane May (@duanemay)
 # -----------------------------------------
 
 #Load standard constants
@@ -17,12 +18,8 @@ if [[ $time = *:* ]]; then	#break it down into Hrs:Mins
 	timearr=($time)
 	hours="${timearr[0]}"
 	mins="${timearr[1]}"
-	if [[ $mins = 0* ]]; then
-		mins=${mins//0/}
-	fi
-	if [ $hours ]; then
-		mins=$((hours*60+mins))
-	fi
+	mins=$((10#${hours:-0}*60+10#${mins:-0}))	#"10#" stops bash reading 08 and 09 as octal
+	hours=
 	IFS=$OLD_IFS
 else
 	mins=$time
@@ -44,6 +41,7 @@ outputmins=$mins 	#Total minutes for sending to next script
 if [ -z $item ]; then
 	item="Repeating Reminder"
 fi
+item=$(xml "$item")
 #Display details in Alfred results
 if [ ! $mins ]; then
 	mins=0

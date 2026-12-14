@@ -1,6 +1,7 @@
 # -----------------------------------------
-# EggTimer 2 for Alfred 2
+# EggTimer 2 for Alfred
 # by Carl Smith (@CarlosNZ)
+# Updated for Alfred 6 by Duane May (@duanemay)
 # -----------------------------------------
 
 #Load standard constants
@@ -72,13 +73,13 @@ fi
 if [ $alarmdue -gt $timerdue ]; then
 	#Use the alarm
 	launchtimer=$finished_alarm
-	item=${fin_alarm_lines[1]}
+	item=$(xml "${fin_alarm_lines[1]}")
 	icon=resources/icon_alarm_snooze.png
 	kind=alarm
 else
 	#Use timer
 	launchtimer=$finished_timer
-	item=${fin_timer_lines[1]}
+	item=$(xml "${fin_timer_lines[1]}")
 	icon=resources/icon_snooze.png
 	kind=timer
 fi	

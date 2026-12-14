@@ -31,7 +31,7 @@ Create a basic countdown timer. You can also use ***HOURS:MINUTES*** for the dur
 
 ![](new_timer.png)
 
-Once the timer completes, it will display a notification (either Growl or Notification Centre, depending on your setting) and play an audible "alarm clock" sound.
+Once the timer completes, it will display a macOS notification, speak the alert, and play an audible "alarm clock" sound.
 
 ![](timer_done.png)
 
@@ -113,6 +113,3 @@ And of course, big props to [Andrew Pepperrell](https://twitter.com/preppeller) 
 * Hourglass (Timer) icon by: [PSDGraphics](http://www.psdgraphics.com/psd-icons/sands-of-time-psd-hourglass-icon/)
 
 * Alarm icon by: [CustomIconDesign](http://www.customicondesign.com/)
-
-* Notification Centre integration uses
-[DDMountainNotifier](https://github.com/Daij-Djan/DDMountainNotifier/blob/master/README.md) by Daij-Djan 

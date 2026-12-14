@@ -1,6 +1,7 @@
 # -----------------------------------------
-# EggTimer 2 for Alfred 2
+# EggTimer 2 for Alfred
 # by Carl Smith (@CarlosNZ)
+# Updated for Alfred 6 by Duane May (@duanemay)
 # -----------------------------------------
 
 #Load standard constants
@@ -34,7 +35,7 @@ if [ $type = normal ]; then
 	epochdue=$(date -v +$(echo $mins)M +%s)
 
 	#Spawn the timer
-	./scripts/timer.sh "$epochdue $mins $item"  > /dev/null 2>&1 &
+	/bin/bash ./scripts/timer.sh "$epochdue $mins $item"  > /dev/null 2>&1 &
 	
 	#remove the old txt file.
 	rm -f $timerfile
@@ -51,7 +52,7 @@ if [ $type = auto ]; then
 	epochdue=$(date -v +$(echo $mins)M +%s) 
 
 	#Spawn the timer
-	./scripts/timer_auto.sh "$epochdue $mins $item"  > /dev/null 2>&1 &
+	/bin/bash ./scripts/timer_auto.sh "$epochdue $mins $item"  > /dev/null 2>&1 &
 	
 	#remove the old txt file.
 	rm -f $timerfile
@@ -76,7 +77,7 @@ if [ $type = alarm ]; then
 	fi
 	
 	#Spawn the alarm
-	./scripts/timer_alarm.sh "$alarmsecs $due $item $alarm_repeat"  > /dev/null 2>&1 &
+	/bin/bash ./scripts/timer_alarm.sh "$alarmsecs $due $item $alarm_repeat"  > /dev/null 2>&1 &
 
 	#remove the old txt file.
 	rm -f "$timerfile"	

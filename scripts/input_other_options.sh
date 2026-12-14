@@ -1,6 +1,7 @@
 # -----------------------------------------
-# EggTimer 2 for Alfred 2
+# EggTimer 2 for Alfred
 # by Carl Smith (@CarlosNZ)
+# Updated for Alfred 6 by Duane May (@duanemay)
 # -----------------------------------------
 
 #Load standard constants
@@ -41,7 +42,7 @@ if [ ${input[0]} = every ]; then
 		 </item></items>'
 		exit
 	else
-		./scripts/input_new_auto.sh "$x"
+		/bin/bash ./scripts/input_new_auto.sh "$x"
 		exit	
 	fi
 fi

@@ -1,6 +1,7 @@
 # -----------------------------------------
-# EggTimer 2 for Alfred 2
+# EggTimer 2 for Alfred
 # by Carl Smith (@CarlosNZ)
+# Updated for Alfred 6 by Duane May (@duanemay)
 # -----------------------------------------
 
 #Load standard constants
@@ -8,23 +9,17 @@ source ./scripts/includes.sh
 
 #"Create New Timer" option selected
 if [ $1 = newtimer ]; then
-	osascript -e 'tell application "Alfred 2" to search "timer "'
+	osascript -e 'tell application id "com.runningwithcrayons.Alfred" to search "timer "'
 	exit
 fi
 #"Create New Alarm" option selected
 if [ $1 = newalarm ]; then
-	osascript -e 'tell application "Alfred 2" to search "alarm "'
+	osascript -e 'tell application id "com.runningwithcrayons.Alfred" to search "alarm "'
 	exit
 fi
 #"View Recent" option selected
 if [ $1 = recent ]; then
-	#load workflow preferences
-	prefs="$(cat info.plist | tr -d '\t\n')"
-	#Yes, I know it's ugly. Feel free to suggest a better way.
-	keyword=$(echo "$prefs" | grep -o  '<key>config</key><dict><key>argumenttype</key><integer>2</integer><key>escaping</key><integer>0</integer><key>keyword</key><string>.*</string><key>script</key><string>./scripts/input_recent.sh</string>')					
-keyword=${keyword/<key>config<\/key><dict><key>argumenttype<\/key><integer>2<\/integer><key>escaping<\/key><integer>0<\/integer><key>keyword<\/key><string>}
-keyword=${keyword/<\/string><key>script<\/key><string>.\/scripts\/input_recent.sh<\/string>}
-	osascript -e "tell application \"Alfred 2\" to search \"$keyword\""
+	osascript -e 'tell application id "com.runningwithcrayons.Alfred" to search "recent"'
 	exit
 fi
 
