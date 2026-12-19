@@ -30,3 +30,9 @@ Here is a very brief summary of some of the other things you can get EggTimer to
 *   **timer snooze _MINUTES_**: Set the snooze duration for future timers. (Omit the **_MINUTES_** to see the current value.)
 *   **timer reset**: Cancel all running timers.
 *   **timer about**: Shows basic info about EggTimer, including the version number.
+
+## Updates
+
+The workflow updates itself. Once a day, when you use it, it checks this repo's latest GitHub release. If there is a newer version it downloads it and Alfred asks whether to update; your hotkeys and settings are kept. To turn this off, add a workflow variable `AUTO_UPDATE` set to `0`.
+
+Every change pushed to `master` is released automatically as the next patch version (Actions > Release). Run that workflow by hand for a minor or major version.

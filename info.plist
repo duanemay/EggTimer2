@@ -289,7 +289,9 @@
 				<key>runningsubtext</key>
 				<string></string>
 				<key>script</key>
-				<string>/bin/bash ./scripts/first_run_check.sh
+				<string>/bin/bash ./update.sh &lt;/dev/null &gt;/dev/null 2&gt;&amp;1 &amp;
+
+/bin/bash ./scripts/first_run_check.sh
 
 /bin/bash ./scripts/input_list.sh</string>
 				<key>scriptargtype</key>
@@ -441,7 +443,9 @@
 				<key>runningsubtext</key>
 				<string></string>
 				<key>script</key>
-				<string>/bin/bash ./scripts/first_run_check.sh
+				<string>/bin/bash ./update.sh &lt;/dev/null &gt;/dev/null 2&gt;&amp;1 &amp;
+
+/bin/bash ./scripts/first_run_check.sh
 
 x="$1"
 
@@ -523,7 +527,9 @@ fi</string>
 				<key>runningsubtext</key>
 				<string></string>
 				<key>script</key>
-				<string>/bin/bash ./scripts/first_run_check.sh
+				<string>/bin/bash ./update.sh &lt;/dev/null &gt;/dev/null 2&gt;&amp;1 &amp;
+
+/bin/bash ./scripts/first_run_check.sh
 
 x="$1"
 
@@ -575,7 +581,9 @@ x="$1"
 				<key>runningsubtext</key>
 				<string></string>
 				<key>script</key>
-				<string>/bin/bash ./scripts/first_run_check.sh
+				<string>/bin/bash ./update.sh &lt;/dev/null &gt;/dev/null 2&gt;&amp;1 &amp;
+
+/bin/bash ./scripts/first_run_check.sh
 
 x="$1"
 
@@ -650,7 +658,9 @@ x="$1"
 				<key>runningsubtext</key>
 				<string></string>
 				<key>script</key>
-				<string>/bin/bash ./scripts/first_run_check.sh
+				<string>/bin/bash ./update.sh &lt;/dev/null &gt;/dev/null 2&gt;&amp;1 &amp;
+
+/bin/bash ./scripts/first_run_check.sh
 
 #REPEAT LAST TIMER
 
@@ -747,7 +757,9 @@ x="$1"
 				<key>runningsubtext</key>
 				<string></string>
 				<key>script</key>
-				<string>/bin/bash ./scripts/first_run_check.sh
+				<string>/bin/bash ./update.sh &lt;/dev/null &gt;/dev/null 2&gt;&amp;1 &amp;
+
+/bin/bash ./scripts/first_run_check.sh
 
 /bin/bash ./scripts/input_recent.sh</string>
 				<key>scriptargtype</key>
